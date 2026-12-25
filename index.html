@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pather Studios LLC — Consumer Software &amp; Digital Media Studio</title>
+  <meta name="description" content="Pather Studios LLC is a Massachusetts software studio building privacy-first consumer mobile applications, smart home tools, and digital media." />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --accent: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 960px; margin: 0 auto; padding: 0 20px; }
+
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+    }
+    .brand {
+      font-weight: 800;
+      font-size: 1.1rem;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-mark {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: var(--accent);
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+      font-weight: 800;
+    }
+    .nav-links { display: flex; gap: 20px; font-size: 0.92rem; font-weight: 500; }
+    .nav-links a { color: var(--muted); }
+    .nav-links a:hover { color: var(--ink); text-decoration: none; }
+
+    .hero {
+      padding: 64px 0 48px;
+      text-align: center;
+    }
+    .pill {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+    h1 {
+      font-size: clamp(2rem, 4.5vw, 2.9rem);
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+      margin-bottom: 16px;
+    }
+    .hero p {
+      max-width: 640px;
+      margin: 0 auto 28px;
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+    .cta-row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    .btn {
+      display: inline-block;
+      padding: 11px 20px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { background: #1e40af; text-decoration: none; }
+    .btn-secondary { background: var(--surface); color: var(--ink); border: 1px solid var(--border); }
+    .btn-secondary:hover { background: #f1f5f9; text-decoration: none; }
+
+    section { padding: 36px 0; }
+    h2 {
+      font-size: 1.45rem;
+      letter-spacing: -0.02em;
+      margin-bottom: 16px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 3px 9px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+      width: fit-content;
+    }
+    .card h3 { font-size: 1.1rem; margin-bottom: 8px; }
+    .card p { font-size: 0.92rem; color: var(--muted); margin-bottom: 14px; }
+    .card-meta { font-size: 0.82rem; color: var(--muted); font-weight: 600; }
+
+    .legal-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      margin-bottom: 18px;
+    }
+    .legal-box h3 { font-size: 1.05rem; margin-bottom: 8px; }
+    .legal-box p { font-size: 0.92rem; color: var(--muted); margin-bottom: 10px; }
+    .legal-box p:last-child { margin-bottom: 0; }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      padding: 28px 0;
+      margin-top: 32px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <span class="brand-mark">PS</span>
+        <span>Pather Studios LLC</span>
+      </div>
+      <nav class="nav-links">
+        <a href="#products">Products</a>
+        <a href="#about">Company</a>
+        <a href="#privacy">Privacy</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="pill">Massachusetts Software &amp; Digital Media Studio</span>
+      <h1>Privacy-First Consumer Apps &amp; Intelligent Tools</h1>
+      <p>
+        Pather Studios LLC designs, builds, and publishes lightweight consumer mobile
+        applications, smart home utilities, and digital media for everyday users across the United States.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#products">Explore Products</a>
+        <a class="btn btn-secondary" href="#contact">Contact Studio</a>
+      </div>
+    </section>
+
+    <section id="products">
+      <h2>Products &amp; Brands</h2>
+      <div class="grid">
+        <article class="card">
+          <div>
+            <span class="tag">Mobile App &amp; AI Utility</span>
+            <h3>Canasta &amp; BasketIQ</h3>
+            <p>
+              Privacy-first grocery basket, on-device PII-scrubbing receipt organizer,
+              and 90-day store return &amp; warranty tracker.
+            </p>
+          </div>
+          <div class="card-meta">iOS · Android · Web · Zero-PII Architecture</div>
+        </article>
+
+        <article class="card">
+          <div>
+            <span class="tag">Smart Home App</span>
+            <h3>Clicko Remote</h3>
+            <p>
+              Universal Wi-Fi Smart TV remote with adaptive minimalist controls,
+              accessibility mode, and hands-free voice shortcuts.
+            </p>
+          </div>
+          <div class="card-meta">iOS · Android · Local Network Discovery</div>
+        </article>
+
+        <article class="card">
+          <div>
+            <span class="tag">Digital Media</span>
+            <h3>Arctic Apex</h3>
+            <p>
+              Independent digital video creation and media production brand operated
+              separately at <a href="https://arcticapex.site" rel="noopener noreferrer">arcticapex.site</a>.
+            </p>
+          </div>
+          <div class="card-meta">Digital Video &amp; Creative Media</div>
+        </article>
+      </div>
+    </section>
+
+    <section id="about">
+      <h2>Company &amp; Governance</h2>
+      <div class="legal-box">
+        <h3>Pather Studios LLC</h3>
+        <p>
+          <strong>Legal Structure:</strong> Massachusetts Limited Liability Company (M.G.L. c. 156C) · State Entity ID: <code>002014239</code>.
+        </p>
+        <p>
+          <strong>Registered Office &amp; Mailing Address:</strong> 82 Wendell Ave. Ste 100, Pittsfield, MA 01201, United States.
+        </p>
+        <p>
+          <strong>Core Principle:</strong> Data minimization by default. Our software is engineered to process sensitive receipt and device data locally on the user's device without harvesting or selling personal information.
+        </p>
+      </div>
+    </section>
+
+    <section id="privacy">
+      <h2>Privacy Policy &amp; Terms of Service</h2>
+      <div class="legal-box">
+        <h3>Zero-PII Privacy Commitment</h3>
+        <p>
+          Pather Studios LLC does not sell personal information, does not use customer receipts or private content to train third-party AI models, and provides one-tap local data deletion inside all consumer apps. For CCPA/CPRA, Massachusetts M.G.L. c. 93H, or privacy deletion requests, email <a href="mailto:privacy@patherstudios.com">privacy@patherstudios.com</a>.
+        </p>
+        <h3 id="terms" style="margin-top: 14px;">Terms &amp; Trademark Notice</h3>
+        <p>
+          All software and digital services published by Pather Studios LLC are provided "as is" for informational and personal utility use. Third-party retailer and TV manufacturer names mentioned for compatibility remain the trademarks of their respective owners; Pather Studios LLC is independent and unaffiliated with any third-party retailer or hardware manufacturer.
+        </p>
+      </div>
+    </section>
+
+    <section id="contact">
+      <h2>Contact</h2>
+      <div class="contact-grid">
+        <div class="legal-box">
+          <h3>General &amp; App Support</h3>
+          <p><a href="mailto:support@patherstudios.com">support@patherstudios.com</a></p>
+        </div>
+        <div class="legal-box">
+          <h3>Legal &amp; Compliance</h3>
+          <p><a href="mailto:legal@patherstudios.com">legal@patherstudios.com</a></p>
+        </div>
+        <div class="legal-box">
+          <h3>Privacy Requests</h3>
+          <p><a href="mailto:privacy@patherstudios.com">privacy@patherstudios.com</a></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>&copy; 2026 Pather Studios LLC. All rights reserved.</div>
+      <div>Pittsfield, Massachusetts, USA · <a href="#privacy">Privacy</a> · <a href="#terms">Terms</a></div>
+    </div>
+  </footer>
+</body>
+</html>
