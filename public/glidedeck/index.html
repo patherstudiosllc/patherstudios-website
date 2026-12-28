@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GlideDeck: Trackpad &amp; Clicker — Phone-as-Mouse, Keyboard &amp; Slide Clicker | Pather Studios LLC</title>
+  <meta name="description" content="Turn your phone or tablet into a precision trackpad, wireless keyboard with Zero-Log Password Relay, and presentation clicker over Bluetooth HID or local Wi-Fi. Built by Pather Studios LLC." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #050811;
+      --surface: rgba(255, 255, 255, 0.04);
+      --border: rgba(255, 255, 255, 0.1);
+      --ink: #f8fafc;
+      --muted: #94a3b8;
+      --subtle: #64748b;
+      --cyan: #67e8f9;
+      --emerald: #34d399;
+      --radius: 18px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+    .ambient {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background:
+        radial-gradient(640px circle at 16% 8%, rgba(56, 189, 248, 0.22), transparent 56%),
+        radial-gradient(540px circle at 85% 15%, rgba(16, 185, 129, 0.16), transparent 55%);
+    }
+    a { color: var(--cyan); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 920px; margin: 0 auto; padding: 0 24px; }
+    header {
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      background: rgba(5, 8, 17, 0.78);
+      backdrop-filter: blur(18px);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .nav { display: flex; justify-content: space-between; align-items: center; height: 68px; gap: 16px; }
+    .brand { font-family: "Plus Jakarta Sans", sans-serif; font-weight: 800; color: var(--ink); font-size: 1.05rem; }
+    .nav-links { display: flex; gap: 20px; font-size: 0.9rem; }
+    .nav-links a { color: var(--muted); }
+    .nav-links a:hover { color: var(--ink); text-decoration: none; }
+    main { padding: 56px 0 72px; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 0.78rem; font-weight: 700; padding: 6px 14px; border-radius: 999px;
+      background: rgba(52, 211, 153, 0.13); border: 1px solid rgba(52, 211, 153, 0.36);
+      color: var(--emerald); margin-bottom: 18px;
+    }
+    h1 {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: clamp(2rem, 4.4vw, 3rem); line-height: 1.12; letter-spacing: -0.03em; margin-bottom: 14px;
+    }
+    .lead { color: var(--muted); font-size: 1.05rem; max-width: 700px; margin-bottom: 32px; }
+    .beta-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; margin-bottom: 32px; }
+    .beta-card {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.14), rgba(15, 23, 42, 0.65));
+      border: 1px solid rgba(56, 189, 248, 0.34);
+      border-radius: var(--radius); padding: 26px;
+    }
+    .beta-card h2 { font-family: "Plus Jakarta Sans", sans-serif; font-size: 1.2rem; margin-bottom: 8px; }
+    .beta-card p { font-size: 0.92rem; color: var(--muted); margin-bottom: 18px; }
+    .btn { display: inline-block; padding: 11px 20px; border-radius: 999px; font-weight: 600; font-size: 0.9rem; }
+    .btn-primary { background: linear-gradient(135deg, #0ea5e9, #10b981); color: #050811; font-weight: 700; }
+    .btn-primary:hover { text-decoration: none; opacity: 0.92; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 28px; margin-bottom: 20px; }
+    .card h2 { font-family: "Plus Jakarta Sans", sans-serif; font-size: 1.25rem; margin-bottom: 14px; }
+    .scene-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 12px; margin-bottom: 16px; }
+    .scene-chip { background: rgba(255,255,255,0.035); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; }
+    .scene-chip strong { display: block; font-size: 0.95rem; margin-bottom: 3px; }
+    .scene-chip span { font-size: 0.82rem; color: var(--muted); }
+    p { color: var(--muted); font-size: 0.94rem; margin-bottom: 8px; }
+    footer { border-top: 1px solid rgba(255,255,255,0.08); padding: 30px 0 44px; color: var(--subtle); font-size: 0.85rem; }
+    .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+  </style>
+</head>
+<body>
+  <div class="ambient" aria-hidden="true"></div>
+  <header>
+    <div class="container nav">
+      <a href="/" class="brand">Pather Studios</a>
+      <nav class="nav-links">
+        <a href="/">Home</a>
+        <a href="/glidedeck/support">Support</a>
+        <a href="/glidedeck/privacy">Privacy &amp; Terms</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <span class="pill">Zero-PII · Zero-Keylogger · Bluetooth HID &amp; Local LAN</span>
+    <h1>GlideDeck: Trackpad &amp; Clicker</h1>
+    <p class="lead">
+      Turn your phone or tablet into a precision multi-touch trackpad, wireless keyboard with instant-wipe password relay for Smart TVs &amp; HTPCs, and a stage-ready presentation clicker—100% locally with zero cloud servers.
+    </p>
+
+    <div class="beta-grid">
+      <div class="beta-card">
+        <h2>iOS &amp; iPadOS (Apple TestFlight)</h2>
+        <p>Pairs effortlessly with macOS, Windows, and Linux via our lightweight zero-dependency Local Wi-Fi WebSocket + UDP Companion.</p>
+        <a class="btn btn-primary" href="mailto:support@patherstudios.com?subject=GlideDeck%20iOS%20TestFlight%20Invite">Join iOS TestFlight Beta</a>
+      </div>
+
+      <div class="beta-card">
+        <h2>Android Phone &amp; Tablet (Google Play)</h2>
+        <p>Supports both Standard Bluetooth HID (zero install on Smart TVs &amp; laptops!) and the Local Wi-Fi Companion for sub-5ms cursor control.</p>
+        <a class="btn btn-primary" href="mailto:support@patherstudios.com?subject=GlideDeck%20Android%20Beta%20Invite">Join Google Play Beta</a>
+      </div>
+    </div>
+
+    <section class="card">
+      <h2>Built for Real Everyday Emergencies</h2>
+      <div class="scene-grid">
+        <div class="scene-chip">
+          <strong>Precision Trackpad (Free)</strong>
+          <span>Pointer acceleration, tap-to-click, 2-finger right-click, 2-finger scroll &amp; Drag Lock.</span>
+        </div>
+        <div class="scene-chip">
+          <strong>Zero-Log Password Relay</strong>
+          <span>Send complex passwords to Smart TVs or HTPCs and purge phone RAM immediately.</span>
+        </div>
+        <div class="scene-chip">
+          <strong>Presentation Clicker</strong>
+          <span>Huge Next/Prev targets, Blackout, Whiteout, Virtual Laser &amp; haptic stage timer.</span>
+        </div>
+        <div class="scene-chip">
+          <strong>Media &amp; Custom Macros</strong>
+          <span>Play/Pause, Volume, Brightness, OS-aware shortcuts &amp; multi-host switching.</span>
+        </div>
+      </div>
+      <p style="font-size:0.84rem;">
+        <em>Independent application operated by Pather Studios LLC. Bluetooth, Apple, macOS, Microsoft, Windows, PowerPoint, Google, Android, Samsung, LG, Sony, and Linux are trademarks of their respective owners.</em>
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>&copy; 2026 Pather Studios LLC · 82 Wendell Ave. Ste 100, Pittsfield, MA 01201, USA</div>
+      <div><a href="/">Pather Studios</a> · <a href="/glidedeck/support">Support</a> · <a href="/glidedeck/privacy">Privacy Policy</a></div>
+    </div>
+  </footer>
+</body>
+</html>
