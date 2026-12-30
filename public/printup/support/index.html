@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PrintUp: Label &amp; Book Printer — Support &amp; Local Wi-Fi Setup | Pather Studios LLC</title>
+  <meta name="description" content="Help and troubleshooting for PrintUp: Label & Book Printer — local Wi-Fi IPP discovery, Port 9100 thermal printers, PDF booklet duplex printing, and privacy support." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root { --bg:#050811; --surface:rgba(255,255,255,0.04); --border:rgba(255,255,255,0.1); --ink:#f8fafc; --muted:#94a3b8; --subtle:#64748b; --emerald:#34d399; --radius:18px; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--ink); line-height:1.7; }
+    a { color:#67e8f9; text-decoration:none; }
+    a:hover { text-decoration:underline; }
+    .container { max-width:860px; margin:0 auto; padding:0 24px; }
+    header { border-bottom:1px solid rgba(255,255,255,0.08); background:rgba(5,8,17,0.78); backdrop-filter:blur(18px); position:sticky; top:0; z-index:20; }
+    .nav { display:flex; justify-content:space-between; align-items:center; height:68px; gap:16px; }
+    .brand { font-family:"Plus Jakarta Sans",sans-serif; font-weight:800; color:var(--ink); font-size:1.05rem; }
+    .nav-links { display:flex; gap:20px; font-size:0.9rem; }
+    .nav-links a { color:var(--muted); }
+    main { padding:56px 0 72px; }
+    h1 { font-family:"Plus Jakarta Sans",sans-serif; font-size:clamp(1.9rem,4vw,2.7rem); line-height:1.15; margin-bottom:16px; }
+    .card { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:26px; margin-bottom:18px; }
+    h2 { font-family:"Plus Jakarta Sans",sans-serif; font-size:1.15rem; margin-bottom:8px; }
+    p, li { color:var(--muted); font-size:0.95rem; margin-bottom:8px; }
+    ul { padding-left:20px; }
+    strong { color:var(--ink); }
+    footer { border-top:1px solid rgba(255,255,255,0.08); padding:30px 0 44px; color:var(--subtle); font-size:0.85rem; }
+    .footer-inner { display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="/" class="brand">Pather Studios</a>
+      <nav class="nav-links">
+        <a href="/printup">PrintUp</a>
+        <a href="/printup/privacy">Privacy &amp; Terms</a>
+        <a href="/">Home</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    <h1>PrintUp Support &amp; Quick Setup</h1>
+    <div class="card">
+      <h2>1. Printer Not Showing Up in Auto-Scan?</h2>
+      <ul>
+        <li>Confirm your phone and Wi-Fi printer are connected to the <strong>same local Wi-Fi network</strong> (not a Guest SSID with client isolation).</li>
+        <li>Allow <strong>Local Network</strong> access when prompted by iOS.</li>
+        <li>Use <strong>Printers &rarr; Add Printer by Direct Local IP</strong> with Port <code>631</code> (IPP) or Port <code>9100</code> (Thermal / JetDirect) to bypass AirPrint discovery limits.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h2>2. Duplex Booklet Flip Settings</h2>
+      <ul>
+        <li><strong>4-Up Duplex Cut &amp; Stack:</strong> Select <em>Flip on Long Edge</em> on your printer, then make 1 vertical and 1 horizontal cut and stack Top-Left &rarr; Top-Right &rarr; Bottom-Left &rarr; Bottom-Right.</li>
+        <li><strong>Half-Fold Saddle-Stitch Booklet:</strong> Select <em>Landscape + Flip on Short Edge</em>, nest sheets, fold down the dotted center spine, and staple.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h2>3. Contact Pather Studios LLC</h2>
+      <p>Need help with a specific printer model, label size, or TestFlight/Play beta feedback? Email <a href="mailto:support@patherstudios.com">support@patherstudios.com</a>.</p>
+    </div>
+  </main>
+  <footer>
+    <div class="container footer-inner">
+      <span>&copy; 2026 Pather Studios LLC (Massachusetts, USA)</span>
+      <span><a href="/printup">PrintUp</a> &middot; <a href="/printup/privacy">Privacy &amp; Terms</a></span>
+    </div>
+  </footer>
+</body>
+</html>
